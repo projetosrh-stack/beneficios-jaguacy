@@ -164,6 +164,10 @@ main:focus, main:focus-visible { outline: none; }
   .tile .tname { font-size: 1.05rem; }
   .tile .tfoot .go { display: none; }
   .tile .badge { font-size: .72rem; padding: 1px 8px; }
+  /* no celular, o número de benefícios vai para baixo do nome (não espreme nem vaza do bloco) */
+  .tilewrap .tile { grid-template-columns: 40px minmax(0, 1fr); grid-template-areas: "ico name" "ico sub" "ico foot"; row-gap: 4px; align-content: center; }
+  .tile .tname { align-self: auto; overflow-wrap: break-word; }
+  .tile .tfoot { justify-self: start; }
 }
 /* Página geral (como usar o portal) */
 .guia-player { max-width: 760px; margin: 0 auto 18px; }
