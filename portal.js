@@ -39,7 +39,7 @@
     replay: 'M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z',
   };
   async function api(path) {
-    if (STATIC) path = path.replace(/^\/api\/farms$/, 'farms.json').replace(/^\/api\/farms\/([^/?]+)\/benefits.*$/, 'data-$1.json');
+    if (STATIC) path = path.replace(/^\/api\/guia$/, 'guia.json').replace(/^\/api\/farms$/, 'farms.json').replace(/^\/api\/farms\/([^/?]+)\/benefits.*$/, 'data-$1.json');
     if (STATIC) path += `?v=${BUILD}`;
     const res = await fetch(path, { credentials: 'same-origin' });
     if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Não foi possível carregar.');
@@ -289,9 +289,24 @@
   }
 
   // ---------- telas ----------
+  // Página geral do site publicado: explica como entrar no subartigo da sua localidade (sem mostrar benefícios).
+  async function viewGuia() {
+    const g = await api('/api/guia');
+    const hero = guide(['campo-infraestrutura', 'administrativo', 'coordenador', 'fabrica', 'packing'], g.title, g.intro, 'h1', 'hero');
+    app.replaceChildren(hero,
+      g.audio ? h('div', { class: 'guia-player' }, audioPlayer({ audio_url: g.audio, name: 'como usar o portal' })) : '',
+      h('ol', { class: 'guia-steps' }, g.steps.map((s, i) => h('li', { class: 'card' },
+        h('div', { class: 'body' },
+          h('div', { class: 'titlerow' },
+            h('div', { class: 'guia-t' }, h('span', { class: 'guia-n', 'aria-hidden': 'true' }, String(i + 1)), h('h3', null, s.title)),
+            s.voice ? voiceButton(s.voice, `Ouvir: ${s.title}`) : null),
+          h('p', null, s.text))))));
+  }
+
   async function viewHome() {
     backBtn.hidden = true;
     app.replaceChildren(h('div', { class: 'loading' }, 'Carregando…'));
+    if (STATIC) return viewGuia();
     const farms = await api('/api/farms');
     const hero = guide(['campo-infraestrutura', 'administrativo', 'coordenador', 'fabrica', 'packing'], 'Benefícios Jaguacy', 'Escolha a sua localidade para ver os benefícios.', 'h1', 'hero');
     const welcome = farms[0] && farms[0].welcome_audio;

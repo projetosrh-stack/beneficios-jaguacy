@@ -165,3 +165,10 @@ main:focus, main:focus-visible { outline: none; }
   .tile .tfoot .go { display: none; }
   .tile .badge { font-size: .72rem; padding: 1px 8px; }
 }
+/* Página geral (como usar o portal) */
+.guia-player { max-width: 760px; margin: 0 auto 18px; }
+.guia-steps { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 12px; max-width: 760px; }
+.guia-steps .body { gap: 6px; }
+.guia-steps p { margin: 0; line-height: 1.45; }
+.guia-t { display: flex; gap: 10px; align-items: center; }
+.guia-n { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--g100); color: var(--g900); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
