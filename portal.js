@@ -9,6 +9,9 @@
   const STATIC_META = document.querySelector('meta[name="jgc-static"]');
   const STATIC = !!STATIC_META;
   const BUILD = STATIC ? STATIC_META.content : ''; // muda a cada exportação: evita ver dados antigos guardados no navegador
+  // Página de UMA filial (site exportado): mostra só essa filial, sem a lista das outras.
+  const ONE_META = document.querySelector('meta[name="jgc-farm"]');
+  const ONE = ONE_META ? ONE_META.content : '';
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   // ---------- utilidades ----------
@@ -318,8 +321,9 @@
       app.replaceChildren(emptyState(`Ainda não há benefícios em ${farm.name}`, 'Os benefícios desta localidade serão publicados em breve. Pergunte ao RH da sua localidade.'));
       return;
     }
-    const base = `#/f/${slug}`;
+    const base = ONE ? '#' : `#/f/${slug}`;
     const inList = cat !== null;
+    if (ONE) backBtn.hidden = !inList; // na página de uma filial, o início é a própria filial
     const group = cat === '*' ? null : cat; // null = todos os grupos
     const results = h('div');
     const input = h('input', { type: 'search', placeholder: 'Procurar um benefício…', autocomplete: 'off', 'aria-label': 'Procurar benefício pelo nome' });
@@ -368,7 +372,9 @@
     const m = /^\/f\/([\w-]+)(?:\/c\/(.*))?$/.exec(hash);
     document.title = 'Benefícios Jaguacy';
     try {
-      if (m) await viewFarm(m[1], m[2] === undefined ? null : m[2], '');
+      const c = ONE && /^\/c\/(.*)$/.exec(hash);
+      if (ONE) await viewFarm(ONE, c ? c[1] : null);
+      else if (m) await viewFarm(m[1], m[2] === undefined ? null : m[2], '');
       else await viewHome();
     } catch (e) {
       app.replaceChildren(h('div', { class: 'error', role: 'alert' }, e.message), h('a', { class: 'btn', href: '#/' }, 'Voltar ao início'));
