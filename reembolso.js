@@ -165,30 +165,16 @@
   function viewHome() {
     backBtn.hidden = true;
     document.title = 'Reembolso e Cartão Corporativo · Jaguacy';
-    const input = h('input', { type: 'search', placeholder: 'Procurar: refeição, km, cartão, multa…', autocomplete: 'off', 'aria-label': 'Procurar na política' });
-    const results = h('div');
-    function render() {
-      const term = norm(input.value.trim());
-      if (!term) {
-        results.replaceChildren(h('div', { class: 'cat-grid', role: 'list' }, SECOES.map((s) =>
-          h('div', { class: 'tilewrap', role: 'listitem' },
-            h('a', { class: 'tile', href: `#/s/${s.id}` },
-              h('span', { class: 'ico' }, glyph(s.icon)), h('span', { class: 'tname' }, s.titulo), h('span', { class: 'tsub' }, s.sub),
-              h('span', { class: 'tfoot' }, h('span', { class: 'go', 'aria-hidden': 'true' }, glyph('arrow'))))))),
-          h('p', { class: 'rodape' }, h('a', { href: '#/tudo' }, 'Ver a política inteira em uma página')));
-        return;
-      }
-      const found = SECOES.filter((s) => norm([s.titulo, s.sub, ...s.pontos.map((p) => p[1]), s.oficial].join(' ')).includes(term));
-      results.replaceChildren(found.length ? h('div', { class: 'list one' }, found.map(secCard))
-        : h('div', { class: 'empty' }, guide('posso-ajudar', 'Não achei nada com essa palavra', 'Tente outra palavra ou escolha um assunto.')));
-    }
-    input.addEventListener('input', render);
     app.replaceChildren(
-      guide(['coordenador', 'fabrica', 'administrativo', 'packing'], 'Reembolso e Cartão Corporativo', 'O que a empresa paga de volta e como usar o cartão, em poucas palavras.', 'h1', 'hero'),
+      guide(['coordenador', 'fabrica', 'administrativo', 'packing'], 'Reembolso e Cartão Corporativo', '', 'h1', 'hero'),
       h('section', { class: 'resumo', 'aria-label': 'Resumo rápido' }, h('h2', null, 'Resumo rápido'),
         h('div', { class: 'nums' }, RESUMO.map(([n, t]) => h('div', { class: 'num' }, h('b', null, n), h('span', null, t))))),
-      h('div', { class: 'searchbar' }, input), results);
-    render();
+      h('div', { class: 'cat-grid', role: 'list' }, SECOES.map((s) =>
+        h('div', { class: 'tilewrap', role: 'listitem' },
+          h('a', { class: 'tile', href: `#/s/${s.id}` },
+            h('span', { class: 'ico' }, glyph(s.icon)), h('span', { class: 'tname' }, s.titulo), h('span', { class: 'tsub' }, s.sub),
+            h('span', { class: 'tfoot' }, h('span', { class: 'go', 'aria-hidden': 'true' }, glyph('arrow'))))))),
+      h('p', { class: 'rodape' }, h('a', { href: '#/tudo' }, 'Ver a política inteira em uma página')));
   }
 
   function viewSecao(id) {
