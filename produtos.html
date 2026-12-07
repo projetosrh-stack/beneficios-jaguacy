@@ -23,7 +23,10 @@
     .enfeite.folha { width: 115px; height: 200px; right: 0; top: 0; background-size: 819px 1024px; background-position: -704px -345px; -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent 100%); mask-image: radial-gradient(closest-side, #000 82%, transparent 100%); }
     .enfeite.meio { width: 150px; height: 92px; right: 6px; bottom: 0; background-size: 440px 550px; background-position: -278px -458px; border-radius: 90px 90px 0 0; }
     @media (max-width: 700px) {
-      .guide.hero { min-height: 0; padding-right: 54px; }
+      .guide.hero { min-height: 0; flex-direction: column-reverse; align-items: stretch; gap: 10px; padding: 16px 16px 0; }
+      .guide.hero .bubble { padding-right: 36px; }
+      .guide.hero .crew { display: flex; justify-content: center; }
+      .guide.hero .crew img { height: 110px; margin-bottom: 0; }
       .enfeite.folha { right: -60px; }
       .enfeite.meio { display: none; }
     }
