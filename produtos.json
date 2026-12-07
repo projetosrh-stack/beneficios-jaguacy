@@ -1,0 +1,103 @@
+{
+  "titulo": "Produtos Jaguacy",
+  "intro": "Conheça os produtos feitos com o avocado da Jaguacy. Escolha um grupo.",
+  "desconto": {
+    "titulo": "Desconto para colaboradores",
+    "texto": "Você que trabalha com a gente tem acesso a valores especiais nos produtos Jaguacy.",
+    "precos": [
+      { "produto": "Guacamole", "linhas": [["100 g", "R$ 4,00"], ["200 g", "R$ 10,00"], ["1 kg", "R$ 27,00"]] },
+      { "produto": "Polpa de Avocado", "linhas": [["100 g (com ácido)", "R$ 3,00"], ["1 kg (com ácido)", "R$ 23,00"], ["100 g (sem ácido)", "R$ 3,00"], ["1 kg (sem ácido)", "R$ 22,00"]] },
+      { "produto": "Azeite de Avocado", "linhas": [["250 ml", "R$ 28,00"]] },
+      { "produto": "Avocare", "linhas": [["Ozon Essential", "R$ 45,00"], ["Ozon Essential Lavanda", "R$ 55,00"]] }
+    ],
+    "passos": [
+      { "titulo": "Escolha seu produto", "texto": "Consulte a tabela com os valores para colaboradores e escolha o produto." },
+      { "titulo": "Envie uma mensagem para o Comercial", "texto": "Registre seu pedido pelo WhatsApp do setor comercial: +55 14 99684-3962.", "whatsapp": "5514996843962" },
+      { "titulo": "Faça o pagamento", "texto": "Pode ser por Pix ou desconto em folha. O desconto em folha é só para quem tem mais de 3 meses de empresa." },
+      { "titulo": "Envie o comprovante", "texto": "Pagou por Pix: envie o comprovante. Desconto em holerite: envie a autorização de desconto assinada. A assinatura é feita no comercial, após as 16h." },
+      { "titulo": "Retire o produto", "texto": "Com tudo aprovado, retire no local e horário do seu produto:", "locais": ["Azeite e Avocare: no Comercial, a partir das 16h", "Guacamole e Polpa: na Fábrica, a partir das 16h45", "Frutas: no Mercado Interno, a partir das 15h"] }
+    ]
+  },
+  "grupos": [
+    {
+      "id": "azeite",
+      "nome": "Azeite",
+      "personagem": "coordenador",
+      "produtos": [
+        { "nome": "Azeite de Avocado Jaguacy", "preco": "250 ml: R$ 28,00", "texto": "Azeite extra virgem, feito 100% da polpa do avocado, extraído a frio. Sem aditivos e sem conservantes. Tem cor verde-escura, sabor frutado e cheiro suave.", "foto": "16193906/fafe579f16894206b8fb5d9de4f67134-r5t3c97c4j.png" },
+        { "nome": "2 Azeites de Avocado", "texto": "2 azeites de avocado de 250 ml, para pratos quentes e saladas.", "foto": "346630894/e095a5a3617948b18825237cde038258-g5bzlmeibo.png" },
+        { "nome": "2 Azeites e 1 Bowl de Avocado", "texto": "2 azeites de avocado de 250 ml e 1 Avocado Bowl de 500 g (frutas em um bowl decorado).", "foto": "346631102/50ad1897d7eb416f92e4fc30338469ce-8jj6fyoghe.png" }
+      ]
+    },
+    {
+      "id": "avocado",
+      "nome": "Avocado (a fruta)",
+      "personagem": "campo-infraestrutura",
+      "produtos": [
+        { "nome": "Avocado Baby Jaguacy 800 g", "texto": "Embalagem de 800 g com avocados da variedade Hass.", "foto": "123524661/8fed6c1a4aa1463ca09db3e3e0330853-jw0ur53s32.png" },
+        { "nome": "Kit Avocado Baby (2 unidades)", "texto": "2 embalagens de Avocado Baby de 800 g.", "foto": "60090215/4e52be0fb0ca4c9bb5c65e57fb91b822-prbqhri3iu.png" },
+        { "nome": "Avocado Bowl Jaguacy 500 g", "texto": "Avocados em um bowl decorado, com estampas variadas.", "foto": "32973887/055c456165424c0abe026c44bf676e5b-gu33w4fe53.png" },
+        { "nome": "Avocado Pré-Maduro 500 g", "texto": "Embalagem de 500 g com avocado no ponto para comer.", "foto": "32931323/bcf968101a1d40a78c3d6f93ffac51b8-5d4t9nhwh5.png" }
+      ]
+    },
+    {
+      "id": "polpa",
+      "nome": "Polpa de Avocado",
+      "personagem": "oficina",
+      "produtos": [
+        { "nome": "Polpa de Avocado 1 kg", "preco": "1 kg: R$ 23,00 (com ácido) ou R$ 22,00 (sem ácido)", "texto": "Polpa de avocado Hass, pronta para consumo. Descongele na geladeira (até 10 °C) e não congele de novo depois de aberta.", "foto": "349570977/f901eef0590d42568e99b7b35a3b27c7-6pd9916dlc.png" },
+        { "nome": "Polpa congelada 10 x 100 g", "texto": "10 pacotes de 100 g (1 kg no total), para usar aos poucos em vitaminas e receitas.", "foto": "32973894/aaae388044f84d95b659e78abbd93d51-9oa6eplx6y.png" },
+        { "nome": "Kit 3 kg de Polpa", "texto": "30 pacotes de 100 g de polpa congelada.", "foto": "52548503/polpa-e-info-d3rvu6z7lf.jpg" }
+      ]
+    },
+    {
+      "id": "guacamole",
+      "nome": "Guacamole",
+      "personagem": "packing",
+      "produtos": [
+        {
+          "nome": "Sr. Guaca - Guacamole pronto 200 g", "preco": "200 g: R$ 10,00",
+          "texto": "Guacamole fresco e pronto para comer, sem conservantes. O principal ingrediente é o avocado, com temperos como sal, cebola e pimenta. Vai bem com nachos, torradas e carnes. É conservado por alta pressão a frio (HPP), sem aditivos.",
+          "foto": "50253711/2338c84d91e94a2fb8f72580ec9b7749-per262lxfp.png"
+        },
+        {
+          "nome": "2 Blister (Sr. Guaca)",
+          "texto": "Duas embalagens blister do Sr. Guaca, o guacamole fresco e pronto para comer, sem conservantes.",
+          "foto": "403588356/bbca18bda25646ee9f2125ea5e75a5c7-yyxgvswf7m.png"
+        }
+      ]
+    },
+    {
+      "id": "kits",
+      "nome": "Kits",
+      "personagem": "fabrica",
+      "produtos": [
+        { "nome": "Kit Experiência Saudável", "texto": "Sr. Guaca (6 x 60 g), 1 pacote de nachos e 1 mini azeite de avocado de 20 ml.", "foto": "399602719/kit-experiencia-sauda-vel-_-bjc3dd5p3z.png" },
+        { "nome": "Kit Happy Hour em Casa", "texto": "2 Sr. Guaca de 200 g, 1 pacote de nachos e 1 mini azeite de avocado de 20 ml.", "foto": "399602431/bab7dc01d3de4656b02639f1395363f9-11xeckbgeq.png" },
+        { "nome": "Kit Prático", "texto": "Sr. Guaca (6 x 60 g), 1 pacote de nachos e 1 bowl de avocado.", "foto": "399602201/kit-pratico_-1alpntsusl.png" },
+        { "nome": "Kit Chef em Casa", "texto": "1 guacamole de 200 g, 1 pacote de nachos, 1 bowl e 1 mini azeite de avocado de 20 ml.", "foto": "399603242/af85786094394e43937509377ba5ff1c-6brbwistm0.png" },
+        { "nome": "Kit Momento Guaca", "texto": "1 Sr. Guaca de 200 g, 1 pacote de nachos, 1 bowl de cerâmica e 1 chaveiro de brinde.", "foto": "399603061/aeb7710fdf4e4ef8b0f867e67e898357-2bch5tv17t.png" },
+        { "nome": "Kit Duo Perfeito", "texto": "1 Sr. Guaca de 200 g, 1 azeite de avocado de 250 ml e 1 chaveiro de brinde.", "foto": "399602815/c96e8b58c8304b68ac132f796eb252b9-nnldupha6q.png" },
+        { "nome": "Azeite 250 ml + Guacamole 200 g", "texto": "1 azeite de avocado de 250 ml e 1 guacamole de 200 g.", "foto": "403587806/3760fa291421486bae154247b4032e79-3g97aemhxn.png" },
+        { "nome": "1 Bowl Colecionável + 2 Guacamole", "texto": "1 bowl colecionável e 2 guacamoles Sr. Guaca.", "foto": "403588566/4ea68f2c5fd846ac93a61d75fe136955-ytr9qa2y4z.png" },
+        { "nome": "1 Bowl Colecionável + 1 Blister", "texto": "1 bowl colecionável e 1 embalagem blister do Sr. Guaca.", "foto": "403588451/554f4f22e15f4441bcaba7bf6565c8eb-ivy28auf1v.png" },
+        { "nome": "2 Sr. Guaca + 1 Bowl Colecionável", "texto": "2 guacamoles Sr. Guaca de 200 g e 1 bowl colecionável. Produto refrigerado.", "foto": "375752805/e231f39cfb65464ca8cefc4a687c3319-d97wzqxvlk.png" },
+        { "nome": "Combo com os Amigos", "texto": "2 Sr. Guaca, 1 bowl e 1 pacote de nachos. Produto refrigerado.", "foto": "379128254/1b6851ed35614d48ada2d74b48d7b851-y5s1jvexjw.png" },
+        { "nome": "Kit Avocado com Azeite", "texto": "1 azeite de avocado de 250 ml e 1 Avocado Bowl de 500 g.", "foto": "52548563/30e50dd218ba48db9876236e2d8958b2-oom31arh2e.png" },
+        { "nome": "Kit Avocado com Polpa Congelada", "texto": "10 pacotes de polpa congelada de 100 g e 1 Avocado Bowl de 500 g.", "foto": "52548459/e8493f2af3c24c3a9a16b60bc78007f4-copbd9ch3v.png" },
+        { "nome": "Kit Avocado Pré-Maduro com Polpa", "texto": "10 pacotes de polpa congelada de 100 g e 2 embalagens de Avocado Pré-Maduro de 500 g.", "foto": "97821502/9fa8e506fc3440308f07850f3827abf2-xtq1m6fezg.png" },
+        { "nome": "Avocado Bowl Cerâmica + Sr. Guaca", "texto": "Pote de cerâmica em forma de avocado, com tampa e colher, para servir o guacamole. Não vai ao forno nem à máquina de lavar louça. Lave com detergente neutro.", "foto": "36342601/dc752c40df0646499a12df7a3d8c5f0d-m7bvn9zydh.png" }
+      ]
+    },
+    {
+      "id": "cuidados",
+      "nome": "Cuidados com a pele",
+      "personagem": "administrativo",
+      "produtos": [
+        { "nome": "Ozon Essential", "preco": "R$ 45,00", "texto": "Óleo de avocado extraído a frio, com ozônio. É de uso externo, para hidratar e nutrir a pele e os cabelos.", "foto": "291398698/avocare----essencial---banner-e-commerce---1080x1080-2ml7gyapab.png" },
+        { "nome": "Ozon Essential Rollon", "texto": "Azeite de avocado com ozônio em frasco roll-on, de uso externo. Espalhe e massageie. Não ingerir, evitar os olhos e deixar longe de crianças.", "foto": "380805066/whatsapp-image-2025-11-13-at-13-59-52-jy0w7axev2.jpeg" },
+        { "nome": "Ozon Essential Lavanda", "preco": "R$ 55,00", "texto": "Óleo de avocado com ozônio e lavanda, de uso externo.", "foto": "291397561/avocare----essencial-com-lavanda---banner-e-commerce---1080x1080-v2--1--zhh11swdid.png" }
+      ]
+    }
+  ]
+}
