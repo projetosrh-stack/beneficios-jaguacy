@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Envio de Atestado · Jaguacy</title>
+  <meta name="theme-color" content="#1f5a2e">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="portal.css">
+  <style>
+    /* Complementos da página de atestado (mesmo visual do portal de benefícios) */
+    .resumo { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 20px; }
+    .resumo h2 { font-size: 1.15rem; margin: 0 0 12px; }
+    .nums { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+    .num { background: var(--g100); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+    .num b { display: block; font-size: 1.15rem; color: var(--g900); line-height: 1.15; }
+    .num span { display: block; margin-top: 6px; color: var(--muted); font-size: .85rem; line-height: 1.45; }
+    .sec-title { font-size: 1.2rem; margin: 22px 0 12px; color: var(--g900); }
+    .list.one { grid-template-columns: minmax(0, 1fr); }
+    .passos { list-style: none; margin: 0; padding: 0; counter-reset: passo; }
+    .passos > li { counter-increment: passo; }
+    .passos .body { flex-direction: row; gap: 14px; align-items: flex-start; }
+    .passos .body::before { content: counter(passo); flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--g700); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .passos h3 { margin: 0 0 4px; }
+    .passos p { margin: 0; line-height: 1.5; }
+    .facts li { line-height: 1.45; }
+    .aviso { background: var(--warn-bg); color: #5b3b05; border-radius: 10px; padding: 12px 14px; margin: 18px 0 0; line-height: 1.5; }
+    @media (max-width: 560px) { .nums { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#app">Pular para o conteúdo</a>
+  <header class="top">
+    <div class="top-inner">
+      <span class="brand"><img src="logo.png" alt="Jaguacy"></span>
+      <div class="top-actions">
+        <button class="chip" id="fontsize" type="button" aria-label="Aumentar o tamanho das letras">A+ Letras</button>
+      </div>
+    </div>
+  </header>
+  <main id="app" tabindex="-1">
+    <div class="guide hero">
+      <div class="crew" aria-hidden="true">
+        <img src="p-administrativo.png" alt="" height="120">
+        <img src="p-fabrica.png" alt="" height="120">
+        <img src="p-campo-infraestrutura.png" alt="" height="120">
+        <img src="p-packing.png" alt="" height="120">
+      </div>
+      <div class="bubble">
+        <h1>Envio de Atestado</h1>
+        <p>Veja como enviar, quem aprova e o que entregar ao RH.</p>
+      </div>
+    </div>
+
+    <button class="btn listen" id="ouvir" type="button" style="margin-bottom:20px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <span>OUVIR EXPLICAÇÃO</span>
+    </button>
+    <audio id="audio" src="atestado-audio.wav" preload="none"></audio>
+
+    <section class="resumo" aria-label="Resumo rápido">
+      <h2>Resumo rápido</h2>
+      <div class="nums">
+        <div class="num"><b>Até 48 horas</b><span>para anexar o atestado, contadas do primeiro dia de afastamento</span></div>
+        <div class="num"><b>2 aprovações</b><span>do seu gestor e de Gente e Gestão</span></div>
+        <div class="num"><b>Documento original</b><span>depois da aprovação, leve o atestado ao RH</span></div>
+      </div>
+    </section>
+
+    <h2 class="sec-title">Passo a passo</h2>
+    <ol class="passos list one">
+      <li class="card"><div class="body"><div>
+        <h3>Você anexa o atestado</h3>
+        <p>Quem envia é você, colaborador, em até <b>48 horas</b>:</p>
+        <ul class="facts" style="margin-top:10px">
+          <li><span class="fi">➜</span><span>Na Humand, entre em <b>Férias e Licenças</b>.</span></li>
+          <li><span class="fi">➜</span><span>Toque em <b>Solicitações</b> e depois em <b>Atestado</b>.</span></li>
+          <li><span class="fi">➜</span><span>Preencha as informações pedidas.</span></li>
+          <li><span class="fi">➜</span><span>Anexe a foto ou o arquivo do atestado e envie.</span></li>
+        </ul>
+      </div></div></li>
+      <li class="card"><div class="body"><div>
+        <h3>Seu gestor aprova</h3>
+        <p>O pedido segue no fluxo de aprovação para o seu gestor.</p>
+      </div></div></li>
+      <li class="card"><div class="body"><div>
+        <h3>Gente e Gestão aprova</h3>
+        <p>A equipe de Gente e Gestão confere o documento e finaliza a aprovação.</p>
+      </div></div></li>
+      <li class="card"><div class="body"><div>
+        <h3>Você leva o documento ao RH</h3>
+        <p>Depois que a <b>solicitação for aprovada</b>, entregue o <b>atestado original</b> ao RH.</p>
+      </div></div></li>
+    </ol>
+
+    <h2 class="sec-title">Antes de anexar, confira</h2>
+    <div class="list one">
+      <article class="card"><div class="body">
+        <ul class="facts">
+          <li><span class="fi">✔</span><span>A foto está nítida e mostra o documento inteiro.</span></li>
+          <li><span class="fi">✔</span><span>Aparecem o seu nome e a data do atendimento.</span></li>
+          <li><span class="fi">✔</span><span>Aparece o período de afastamento (dias ou horas).</span></li>
+          <li><span class="fi">✔</span><span>Há assinatura e número de registro do profissional (CRM ou CRO).</span></li>
+        </ul>
+      </div></article>
+    </div>
+
+    <p class="aviso"><b>Atenção:</b> anexar na Humand não substitui a entrega do original. Guarde o documento até levar ao RH. Ficou com dúvida ou não conseguiu enviar no prazo? Procure o RH.</p>
+  </main>
+  <script>
+    // botão de áudio: ouvir, pausar, continuar
+    (function () {
+      const audio = document.getElementById('audio'), btn = document.getElementById('ouvir'), rotulo = btn.querySelector('span');
+      const mostrar = (t) => { rotulo.textContent = t; };
+      btn.addEventListener('click', () => {
+        if (audio.paused) { mostrar('CARREGANDO…'); audio.play().catch(() => mostrar('NÃO FOI POSSÍVEL TOCAR')); }
+        else audio.pause();
+      });
+      audio.addEventListener('playing', () => mostrar('PAUSAR'));
+      audio.addEventListener('pause', () => { if (!audio.ended) mostrar('CONTINUAR'); });
+      audio.addEventListener('ended', () => mostrar('OUVIR DE NOVO'));
+    })();
+
+    // botão de tamanho da letra (mesma preferência das outras páginas)
+    (function () {
+      const root = document.documentElement, btn = document.getElementById('fontsize');
+      let fs = 0;
+      try { fs = Number(localStorage.getItem('jgc-fs')) || 0; } catch (e) { /* sem armazenamento */ }
+      function aplicar() {
+        root.classList.remove('fs-1', 'fs-2');
+        if (fs) root.classList.add('fs-' + fs);
+        btn.textContent = ['A+ Letras', 'A++ Letras', 'A Letras'][fs];
+      }
+      btn.addEventListener('click', () => { fs = (fs + 1) % 3; try { localStorage.setItem('jgc-fs', fs); } catch (e) { /* ok */ } aplicar(); });
+      aplicar();
+    })();
+  </script>
+</body>
+</html>
