@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wellhub · Jaguacy</title>
+  <meta name="theme-color" content="#1f5a2e">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="portal.css">
+  <style>
+    /* Paleta: verde Jaguacy + rosa Wellhub (#F2486A) + creme do logo; amarelo só como destaque pequeno */
+    :root { --rosa: #f2486a; --rosa-esc: #b8284a; --rosa-claro: #fde9ee; --creme: #fbf9ec; --amarelo: #f6c945; --amarelo-claro: #fff3cc; }
+    body { background: var(--creme); }
+    .top { border-bottom: 3px solid var(--rosa); }
+    .hero-w { background: var(--rosa); color: #fff; border-radius: var(--radius); padding: 22px 20px 20px; margin-bottom: 20px; display: grid; gap: 14px; justify-items: start; position: relative; overflow: hidden; }
+    .hero-w .logo-w { width: min(260px, 70%); height: auto; display: block; }
+    .hero-w h1 { color: #fff; font-size: 1.6rem; margin: 0; }
+    .hero-w p { margin: 0; font-size: 1.05rem; line-height: 1.45; max-width: 34em; color: #fff; }
+    .hero-w .tag { background: var(--amarelo); color: #4a3500; font-weight: 700; font-size: .8rem; letter-spacing: .5px; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; }
+    .btn.listen { margin-bottom: 20px; }
+    .resumo { background: #fff; border: 1px solid #f3cfd8; border-radius: var(--radius); padding: 16px 18px; margin-bottom: 20px; }
+    .resumo h2 { font-size: 1.15rem; margin: 0 0 12px; }
+    .nums { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+    .num { background: var(--rosa-claro); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+    .num b { display: block; font-size: 1.1rem; color: var(--g900); line-height: 1.2; }
+    .num span { display: block; margin-top: 6px; color: var(--muted); font-size: .88rem; line-height: 1.45; }
+    .sec-title { font-size: 1.2rem; margin: 24px 0 12px; color: var(--g900); }
+    .sec-title::after { content: ""; display: block; width: 44px; height: 4px; border-radius: 4px; background: var(--rosa); margin-top: 6px; }
+    .bonecos { display: grid; gap: 12px; grid-template-columns: repeat(5, 1fr); margin: 0 0 8px; padding: 0; list-style: none; }
+    .bonecos li { margin: 0; background: #eceeee; border: 1px solid #f3cfd8; border-radius: 14px; overflow: hidden; }
+    .bonecos img { display: block; width: 100%; height: auto; aspect-ratio: 560 / 622; object-fit: cover; }
+    .bonecos figcaption, .bonecos span { display: block; text-align: center; font-size: .8rem; font-weight: 600; color: var(--g900); padding: 6px 4px 8px; background: #fff; }
+    .texto { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; line-height: 1.55; }
+    .texto p { margin: 0 0 10px; } .texto p:last-child { margin-bottom: 0; }
+    .passos { list-style: none; margin: 0; padding: 0; counter-reset: passo; display: grid; gap: 14px; }
+    .passos > li { counter-increment: passo; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: flex; gap: 14px; align-items: flex-start; }
+    .passos > li::before { content: counter(passo); flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--g700); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .passos h3 { margin: 0 0 4px; font-size: 1.08rem; }
+    .passos p { margin: 0; line-height: 1.5; }
+    .vantagens { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .vantagens li { background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--rosa); border-radius: 12px; padding: 12px 14px; line-height: 1.5; }
+    .aviso { background: var(--rosa-claro); color: #5a1428; border-radius: 10px; padding: 12px 14px; margin: 18px 0 0; line-height: 1.5; }
+    .fonte { color: var(--muted); font-size: .85rem; margin: 14px 0 0; text-align: center; }
+    @media (max-width: 700px) {
+      .bonecos { grid-template-columns: 1fr 1fr; }
+      .bonecos li:last-child { grid-column: 1 / -1; max-width: 50%; margin: 0 auto; }
+      .hero-w h1 { font-size: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#app">Pular para o conteúdo</a>
+  <header class="top">
+    <div class="top-inner">
+      <span class="brand"><img src="logo.png" alt="Jaguacy"></span>
+      <div class="top-actions">
+        <button class="chip" id="fontsize" type="button" aria-label="Aumentar o tamanho das letras">A+ Letras</button>
+      </div>
+    </div>
+  </header>
+  <main id="app" tabindex="-1">
+    <section class="hero-w" aria-label="Wellhub">
+      <img class="logo-w" src="wellhub-logo.png" alt="Wellhub">
+      <span class="tag">Bem-estar para você</span>
+      <h1>Treine perto de você, em qualquer cidade</h1>
+      <p>Conheça o Wellhub, como pedir o seu acesso pela Humand e o que você ganha com ele.</p>
+    </section>
+
+    <button class="btn listen" id="ouvir" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <span>OUVIR EXPLICAÇÃO</span>
+    </button>
+    <audio id="audio" src="wellhub-audio.wav" preload="none"></audio>
+
+    <ul class="bonecos" aria-hidden="true">
+      <li><img src="w-corrida.jpg" alt="" loading="lazy"></li>
+      <li><img src="w-halteres.jpg" alt="" loading="lazy"></li>
+      <li><img src="w-corda.jpg" alt="" loading="lazy"></li>
+      <li><img src="w-barra.jpg" alt="" loading="lazy"></li>
+      <li><img src="w-alongamento.jpg" alt="" loading="lazy"></li>
+    </ul>
+
+    <section class="resumo" aria-label="Resumo rápido" style="margin-top:20px">
+      <h2>Resumo rápido</h2>
+      <div class="nums">
+        <div class="num"><b>Você paga o plano</b><span>a mensalidade é paga por você, todo mês, dentro da plataforma</span></div>
+        <div class="num"><b>Peça pela Humand</b><span>em Gerenciamento de Serviços, e você recebe o seu acesso</span></div>
+        <div class="num"><b>Em qualquer cidade</b><span>se o local aceitar o Wellhub, você pode treinar lá</span></div>
+      </div>
+    </section>
+
+    <h2 class="sec-title">O que é o Wellhub</h2>
+    <div class="texto">
+      <p>O <b>Wellhub</b> (antes chamado de Gympass) é uma plataforma de bem-estar. Com ela, você tem acesso a academias, estúdios e aplicativos de bem-estar, como meditação, nutrição e terapia online.</p>
+      <p>Cada plano libera um grupo de locais. Quanto mais completo o plano, mais opções você tem. Segundo o próprio Wellhub, os planos custam de 30% a 60% menos do que uma mensalidade comum de academia.</p>
+    </div>
+
+    <h2 class="sec-title">Como pedir o seu acesso</h2>
+    <ol class="passos">
+      <li><div><h3>Abra a Humand</h3><p>Entre em <b>Gerenciamento de Serviços</b> e faça a sua solicitação do Wellhub.</p></div></li>
+      <li><div><h3>Receba o seu acesso</h3><p>Depois da solicitação, você vai receber um acesso para entrar no Wellhub.</p></div></li>
+      <li><div><h3>Escolha o seu plano</h3><p>Dentro da plataforma, veja em qual plano está o local onde você quer treinar e escolha o que combina com você.</p></div></li>
+      <li><div><h3>Pague a mensalidade</h3><p>O plano é <b>pago por você, todo mês, dentro da plataforma</b>. Cada pessoa paga o plano que escolheu.</p></div></li>
+      <li><div><h3>Escolha o local e treine</h3><p>Procure o local pelo nome ou pela atividade, faça o check-in e aproveite.</p></div></li>
+    </ol>
+
+    <h2 class="sec-title">O que você ganha</h2>
+    <ul class="vantagens">
+      <li><b>Em qualquer cidade.</b> Não importa onde você esteja: se o local aceitar o Wellhub, você pode fazer a sua atividade física lá.</li>
+      <li><b>Muitas atividades.</b> Academia, estúdios e aulas, além de aplicativos de bem-estar, conforme o plano escolhido.</li>
+      <li><b>Mais saúde no dia a dia.</b> Você escolhe o local, o horário e a atividade que cabem na sua rotina.</li>
+    </ul>
+
+    <p class="aviso"><b>Atenção:</b> o valor da mensalidade e os locais liberados dependem do plano que você escolher. Confira tudo na plataforma antes de contratar. Ficou com dúvida? Procure o RH.</p>
+    <p class="fonte">Informações gerais sobre o Wellhub: wellhub.com/pt-br</p>
+  </main>
+  <script>
+    // botão de áudio: ouvir, pausar, continuar
+    (function () {
+      const audio = document.getElementById('audio'), btn = document.getElementById('ouvir'), rotulo = btn.querySelector('span');
+      const mostrar = (t) => { rotulo.textContent = t; };
+      btn.addEventListener('click', () => {
+        if (audio.paused) { mostrar('CARREGANDO…'); audio.play().catch(() => mostrar('NÃO FOI POSSÍVEL TOCAR')); }
+        else audio.pause();
+      });
+      audio.addEventListener('playing', () => mostrar('PAUSAR'));
+      audio.addEventListener('pause', () => { if (!audio.ended) mostrar('CONTINUAR'); });
+      audio.addEventListener('ended', () => mostrar('OUVIR DE NOVO'));
+    })();
+
+    // botão de tamanho da letra (mesma preferência das outras páginas)
+    (function () {
+      const root = document.documentElement, btn = document.getElementById('fontsize');
+      let fs = 0;
+      try { fs = Number(localStorage.getItem('jgc-fs')) || 0; } catch (e) { /* sem armazenamento */ }
+      function aplicar() {
+        root.classList.remove('fs-1', 'fs-2');
+        if (fs) root.classList.add('fs-' + fs);
+        btn.textContent = ['A+ Letras', 'A++ Letras', 'A Letras'][fs];
+      }
+      btn.addEventListener('click', () => { fs = (fs + 1) % 3; try { localStorage.setItem('jgc-fs', fs); } catch (e) { /* ok */ } aplicar(); });
+      aplicar();
+    })();
+  </script>
+</body>
+</html>
