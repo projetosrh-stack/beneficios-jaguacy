@@ -38,14 +38,13 @@
     .passos > li::before { content: counter(passo); flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--g700); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
     .passos h3 { margin: 0 0 4px; font-size: 1.08rem; }
     .passos p { margin: 0; line-height: 1.5; }
-    .vantagens { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
-    .vantagens li { background: var(--rosa-claro); border-radius: 16px; padding: 18px 16px; line-height: 1.5; text-align: center; }
-    .vantagens li::before { content: "✓"; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: 0 auto 10px; border-radius: 50%; background: var(--rosa); color: #fff; font-weight: 700; font-size: 1.2rem; }
-    .vantagens b { display: block; font-size: 1.08rem; color: var(--g900); margin-bottom: 4px; }
-    .aviso { background: var(--rosa-claro); color: #5a1428; border-radius: 10px; padding: 12px 14px; margin: 18px 0 0; line-height: 1.5; }
+    .vantagens { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .vantagens li { position: relative; padding: 2px 0 2px 30px; line-height: 1.5; }
+    .vantagens li::before { content: "✓"; position: absolute; left: 0; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--rosa); color: #fff; font-weight: 700; font-size: .8rem; display: flex; align-items: center; justify-content: center; }
+    .vantagens b { color: var(--g900); }    .aviso { background: var(--rosa-claro); color: #5a1428; border-radius: 10px; padding: 12px 14px; margin: 18px 0 0; line-height: 1.5; }
     .fonte { color: var(--muted); font-size: .85rem; margin: 14px 0 0; text-align: center; }
     @media (max-width: 700px) {
-      .bonecos { grid-template-columns: 1fr 1fr; } .vantagens { grid-template-columns: 1fr; }
+      .bonecos { grid-template-columns: 1fr 1fr; }
       .bonecos li:last-child { grid-column: 1 / -1; max-width: 50%; margin: 0 auto; }
       .hero-w h1 { font-size: 1.35rem; }
     }
@@ -109,12 +108,12 @@
 
     <h2 class="sec-title">O que você ganha</h2>
     <ul class="vantagens">
-      <li><b>Em qualquer cidade</b> Não importa onde você esteja: se o local aceitar o Wellhub, você pode fazer a sua atividade física lá.</li>
-      <li><b>Muitas atividades</b> Academia, estúdios e aulas, além de aplicativos de bem-estar, conforme o plano escolhido.</li>
-      <li><b>Mais saúde no dia a dia</b> Você escolhe o local, o horário e a atividade que cabem na sua rotina.</li>
+      <li><b>Em qualquer cidade.</b> Não importa onde você esteja: se o local aceitar o Wellhub, você pode fazer a sua atividade física lá.</li>
+      <li><b>Muitas atividades.</b> Academia, estúdios e aulas, além de aplicativos de bem-estar, conforme o plano escolhido.</li>
+      <li><b>Mais saúde no dia a dia.</b> Você escolhe o local, o horário e a atividade que cabem na sua rotina.</li>
     </ul>
 
-    <p class="aviso"><b>Atenção:</b> o valor da mensalidade e os locais liberados dependem do plano que você escolher. Confira tudo na plataforma antes de contratar. Ficou com dúvida? Procure o RH.</p>
+    <p class="aviso"><b>Atenção:</b> o valor da mensalidade e os locais liberados dependem do plano que você escolher. Confira tudo na plataforma antes de contratar.</p>
     <p class="fonte">Informações gerais sobre o Wellhub: wellhub.com/pt-br</p>
   </main>
   <script>
